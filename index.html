@@ -1,0 +1,1090 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Воля — система развития</title>
+
+<style>
+:root {
+    --blue:#55b9dc;
+    --deep:#287fa7;
+    --light:#eaf8ff;
+    --pale:#f5fbff;
+    --gold:#e8bd68;
+    --text:#31546a;
+    --green:#48b58c;
+    --border:#cceaf5;
+}
+
+* { box-sizing:border-box; }
+
+body {
+    margin:0;
+    background:linear-gradient(180deg,#dff5ff,#f7fcff 450px,#eaf7fc);
+    color:var(--text);
+    font-family:Arial,sans-serif;
+    line-height:1.6;
+}
+
+header {
+    position:relative;
+    overflow:hidden;
+    padding:48px 20px 42px;
+    text-align:center;
+    background:linear-gradient(135deg,#62c5e5,#368fbf);
+    color:white;
+}
+
+header:before, header:after {
+    content:"";
+    position:absolute;
+    border-radius:50%;
+    background:#ffffff18;
+}
+header:before {
+    width:220px;height:220px;left:-65px;top:-100px;
+}
+header:after {
+    width:300px;height:300px;right:-110px;bottom:-200px;
+}
+
+.header-inner {
+    position:relative;
+    max-width:950px;
+    margin:auto;
+}
+
+header h1 {
+    margin:0;
+    font-size:clamp(34px,6vw,54px);
+    letter-spacing:2px;
+    text-shadow:0 3px 8px #17658b55;
+}
+
+header p {
+    margin:10px auto 0;
+    max-width:650px;
+    font-size:16px;
+    opacity:.95;
+}
+
+.header-decoration {
+    font-size:26px;
+    margin-bottom:8px;
+}
+
+nav {
+    position:sticky;
+    top:0;
+    z-index:10;
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:7px;
+    padding:11px;
+    background:#ffffffed;
+    border-bottom:1px solid var(--border);
+    backdrop-filter:blur(10px);
+}
+
+nav a {
+    text-decoration:none;
+    color:var(--deep);
+    font-size:13px;
+    font-weight:bold;
+    padding:8px 13px;
+    border-radius:20px;
+    transition:.2s;
+}
+
+nav a:hover {
+    background:var(--light);
+}
+
+main {
+    max-width:1050px;
+    margin:28px auto;
+    padding:0 16px 50px;
+}
+
+.section {
+    margin-bottom:28px;
+    padding:25px;
+    background:white;
+    border:1px solid var(--border);
+    border-radius:20px;
+    box-shadow:0 5px 20px #3a94b51a;
+}
+
+.section h2 {
+    margin:0 0 17px;
+    color:var(--deep);
+    font-size:25px;
+}
+
+.section h3 {
+    color:var(--deep);
+    margin:22px 0 10px;
+}
+
+.intro {
+    padding:17px 19px;
+    background:var(--light);
+    border-left:5px solid var(--blue);
+    border-radius:12px;
+}
+
+.notice {
+    margin:15px 0;
+    padding:15px 17px;
+    background:#fff8e9;
+    border:1px solid #f1dfb6;
+    border-radius:12px;
+}
+
+.notice strong { color:#a57929; }
+
+.profile-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+    margin-top:17px;
+}
+
+.profile-card {
+    padding:17px;
+    border:1px solid var(--border);
+    border-radius:15px;
+    background:var(--pale);
+}
+
+.profile-card .symbol {
+    font-size:28px;
+}
+
+.profile-card h3 {
+    margin:5px 0;
+    font-size:17px;
+}
+
+.profile-card p {
+    margin:6px 0;
+    font-size:14px;
+}
+
+table {
+    width:100%;
+    border-collapse:collapse;
+    margin:13px 0 20px;
+    font-size:14px;
+}
+
+th {
+    padding:12px 10px;
+    background:#dff3fc;
+    color:#286f91;
+    text-align:left;
+}
+
+td {
+    padding:12px 10px;
+    border-bottom:1px solid #e5f1f6;
+    vertical-align:top;
+}
+
+tr:nth-child(even) td {
+    background:#f8fcff;
+}
+
+.level {
+    display:inline-block;
+    min-width:35px;
+    padding:4px 8px;
+    border-radius:8px;
+    background:#e4f5fc;
+    color:#287fa7;
+    font-weight:bold;
+    text-align:center;
+}
+
+.cost {
+    color:#b17d2b;
+    font-weight:bold;
+}
+
+.ability {
+    margin:12px 0;
+    padding:15px 17px;
+    border:1px solid var(--border);
+    border-radius:13px;
+    background:#f8fcff;
+}
+
+.ability h4 {
+    margin:0 0 7px;
+    color:#287fa7;
+}
+
+.ability p { margin:5px 0; }
+
+.calculator {
+    padding:20px;
+    border:2px solid #bfe6f4;
+    border-radius:17px;
+    background:linear-gradient(145deg,#f3fbff,#ffffff);
+}
+
+.form-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+}
+
+.field label {
+    display:block;
+    margin-bottom:6px;
+    color:var(--deep);
+    font-weight:bold;
+    font-size:14px;
+}
+
+.field input, .field select {
+    width:100%;
+    min-height:46px;
+    padding:10px 12px;
+    border:1px solid #b9dce9;
+    border-radius:10px;
+    background:white;
+    color:var(--text);
+    font-size:16px;
+}
+
+.field input:focus, .field select:focus {
+    outline:2px solid #83d2ec;
+    border-color:var(--blue);
+}
+
+.result-heading {
+    margin:24px 0 10px;
+    color:var(--deep);
+    font-size:20px;
+}
+
+.will-result {
+    margin-top:17px;
+    padding:18px;
+    background:white;
+    border:1px solid var(--border);
+    border-radius:16px;
+}
+
+.will-result.primary {
+    border:2px solid var(--gold);
+    box-shadow:0 4px 14px #e8bd6822;
+}
+
+.will-result h3 {
+    margin:0 0 10px;
+}
+
+.profile-label {
+    display:inline-block;
+    margin-bottom:9px;
+    padding:5px 10px;
+    border-radius:20px;
+    background:#fff2d6;
+    color:#9b7024;
+    font-size:12px;
+    font-weight:bold;
+}
+
+.normal-label {
+    background:#e7f5fb;
+    color:#4386a2;
+}
+
+.level-grid {
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:8px;
+    margin:12px 0;
+}
+
+.level-card {
+    padding:11px 6px;
+    text-align:center;
+    background:#f1f7fa;
+    border:1px solid #dcebf1;
+    border-radius:11px;
+}
+
+.level-card.unlocked {
+    background:#e2f8ee;
+    border:2px solid #83d4b0;
+}
+
+.level-card.locked {
+    opacity:.7;
+}
+
+.level-card strong {
+    display:block;
+    color:#287fa7;
+    font-size:17px;
+}
+
+.level-card.unlocked strong {
+    color:#25865f;
+}
+
+.level-card small {
+    display:block;
+    margin-top:4px;
+    font-size:11px;
+    line-height:1.35;
+}
+
+.next-info, .status-box {
+    margin-top:12px;
+    padding:13px;
+    border-radius:11px;
+    background:#eaf8ff;
+    line-height:1.65;
+}
+
+.status-box {
+    background:#f6fbfd;
+    border:1px solid #e0eff5;
+}
+
+.success {
+    color:#25865f;
+    font-weight:bold;
+}
+
+.locked-text {
+    color:#a16c38;
+}
+
+.small {
+    font-size:13px;
+    color:#678394;
+}
+
+footer {
+    padding:25px 15px;
+    text-align:center;
+    color:#6b94a7;
+    font-size:13px;
+}
+
+@media(max-width:700px) {
+    .profile-grid { grid-template-columns:1fr; }
+    .form-grid { grid-template-columns:1fr; }
+    .section { padding:18px 14px; }
+    .level-grid { grid-template-columns:repeat(3,1fr); }
+    table { font-size:12px; }
+    th,td { padding:9px 7px; }
+    nav { gap:2px; }
+    nav a { padding:7px 9px; font-size:12px; }
+}
+
+@media(max-width:390px) {
+    .level-grid { grid-template-columns:repeat(2,1fr); }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-inner">
+        <div class="header-decoration">☀️ 🌊 ✨</div>
+        <h1>ВОЛЯ</h1>
+        <p>Система развития Хаки — профили, уровни, тренировки и способности</p>
+    </div>
+</header>
+
+<nav>
+    <a href="#about">Основы</a>
+    <a href="#profiles">Профили</a>
+    <a href="#armament">Вооружение</a>
+    <a href="#observation">Наблюдение</a>
+    <a href="#royal">Королевская</a>
+    <a href="#calculator">Калькулятор</a>
+    <a href="#rules">Общие правила</a>
+</nav>
+
+<main>
+
+<!-- ОСНОВЫ -->
+
+<section class="section" id="about">
+    <h2>Ⅰ. Общие сведения</h2>
+
+    <div class="intro">
+        Каждый персонаж обладает тремя разновидностями Воли:
+        Волей вооружения, Волей наблюдения и Королевской волей.
+        Игрок выбирает один основной профиль, который определяет
+        его специализацию и даёт преимущество в развитии.
+    </div>
+
+    <p>
+        Выбор основного профиля не лишает персонажа остальных
+        разновидностей Воли. Все три направления можно изучать
+        и развивать независимо друг от друга.
+    </p>
+
+    <div class="notice">
+        <strong>Главное правило:</strong> основной профиль даёт
+        скидку 33% на требования характеристик для получения
+        уровней с первого по четвёртый, а также открывает
+        возможность развития до пятого уровня.
+        Остальные разновидности Воли прокачиваются по обычным требованиям.
+    </div>
+
+    <p>
+        Помимо обычных уровней, основной профиль предоставляет
+        отдельную профильную способность. Для её получения
+        необходимо выполнить требования по характеристикам.
+        Скидка профиля на неё не распространяется.
+    </p>
+</section>
+
+<!-- ПРОФИЛИ -->
+
+<section class="section" id="profiles">
+    <h2>Ⅱ. Основные профили</h2>
+
+    <div class="profile-grid">
+        <div class="profile-card">
+            <div class="symbol">⚔️</div>
+            <h3>Воля вооружения</h3>
+            <p><b>Сила:</b> 25</p>
+            <p><b>Скорость:</b> 20</p>
+            <p>Специализация на защите, усилении атак и разрушительной силе.</p>
+        </div>
+
+        <div class="profile-card">
+            <div class="symbol">👁️</div>
+            <h3>Воля наблюдения</h3>
+            <p><b>Сила:</b> 20</p>
+            <p><b>Скорость:</b> 25</p>
+            <p>Специализация на предвидении, обнаружении и уклонении.</p>
+        </div>
+
+        <div class="profile-card">
+            <div class="symbol">👑</div>
+            <h3>Королевская воля</h3>
+            <p><b>Сила:</b> 25</p>
+            <p><b>Скорость:</b> 25</p>
+            <p>Специализация на подавлении противников и усилении атак.</p>
+        </div>
+    </div>
+
+    <h3>Профильные способности</h3>
+
+    <div class="ability">
+        <h4>⚔️ Профиль Вооружения</h4>
+        Один раз за бой персонаж может покрыть Волею одну конечность
+        или оружие для проведения атаки.
+
+        <p class="cost">Затраты выносливости: 2 единицы.</p>
+    </div>
+
+    <div class="ability">
+        <h4>👁️ Профиль Наблюдения</h4>
+        Один раз за бой персонаж может предугадать атаку противника
+        с равной силой либо обнаружить его присутствие в радиусе 2 км.
+
+        <p class="cost">Затраты выносливости: 2 единицы.</p>
+    </div>
+
+    <div class="ability">
+        <h4>👑 Профиль Королевской воли</h4>
+        Один раз за бой персонаж может ослабить противника на 30%
+        сроком на 2 поста в радиусе 200 метров.
+
+        <p class="cost">Затраты выносливости: 2 единицы.</p>
+    </div>
+</section>
+
+<!-- ВООРУЖЕНИЕ -->
+
+<section class="section" id="armament">
+    <h2>Ⅲ. Воля вооружения</h2>
+
+    <p>
+        Воля вооружения позволяет создавать защитное покрытие,
+        усиливать атаки и воздействовать на объекты при помощи Хаки.
+        С ростом уровня открываются более сложные способы применения.
+    </p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Уровень</th>
+                <th>Сила</th>
+                <th>Скорость</th>
+                <th>Тренировки</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td><span class="level">I</span></td><td>60</td><td>40</td><td>1</td></tr>
+            <tr><td><span class="level">II</span></td><td>90</td><td>70</td><td>2</td></tr>
+            <tr><td><span class="level">III</span></td><td>120</td><td>100</td><td>3</td></tr>
+            <tr><td><span class="level">IV</span></td><td>150</td><td>120</td><td>5</td></tr>
+            <tr><td><span class="level">V</span></td><td>200</td><td>175</td><td>7</td></tr>
+        </tbody>
+    </table>
+
+    <div class="ability">
+        <h4>I уровень — базовое покрытие</h4>
+        Персонаж может покрывать Волею одну конечность или оружие,
+        усиливая атаку и защиту.
+
+        <p class="cost">Затраты выносливости: 2 единицы.</p>
+    </div>
+
+    <div class="ability">
+        <h4>II уровень — расширенное покрытие</h4>
+        Персонаж способен покрывать до двух конечностей
+        или до трёх единиц оружия одновременно.
+        Покрытие становится сильнее.
+
+        <p class="cost">Затраты выносливости: 2 единицы.</p>
+    </div>
+
+    <div class="ability">
+        <h4>III уровень — продвинутое применение</h4>
+        Обычное применение покрытия становится экономнее.
+
+        <p class="cost">Обычное покрытие: 1 единица за пост.</p>
+        <p>
+            Персонаж может покрывать всё тело, повышая его
+            прочность, а также усиливать объекты на расстоянии:
+            например, пули или атаки, созданные Дьявольским фруктом.
+        </p>
+        <p class="cost">Покрытие всего тела: 3 единицы за пост.</p>
+    </div>
+
+    <div class="ability">
+        <h4>IV уровень — Рю</h4>
+        Персонаж осваивает Рю — продвинутую форму Воли вооружения,
+        позволяющую направлять Хаки внутрь цели и разрушать её изнутри.
+
+        <p class="cost">Затраты выносливости: 2 единицы.</p>
+        <p><b>Ограничение:</b> до 2 применений за бой.</p>
+        <p>
+            Также персонаж может создавать собственные специальные
+            техники на основе Воли вооружения.
+        </p>
+    </div>
+
+    <div class="ability">
+        <h4>V уровень — мастерство Вооружения</h4>
+        Доступен исключительно персонажам с основным профилем
+        Воли вооружения.
+
+        <p>
+            Рю можно применять до 4 раз за бой.
+            Покрытие всего тела становится эффективнее.
+        </p>
+        <p class="cost">Рю: 1 единица выносливости.</p>
+        <p class="cost">Покрытие всего тела: 2 единицы за пост.</p>
+    </div>
+</section>
+
+<!-- НАБЛЮДЕНИЕ -->
+
+<section class="section" id="observation">
+    <h2>Ⅳ. Воля наблюдения</h2>
+
+    <p>
+        Воля наблюдения позволяет ощущать присутствие других существ,
+        предугадывать действия противника и реагировать на угрозы.
+        С повышением уровня возможности предвидения расширяются.
+    </p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Уровень</th>
+                <th>Сила</th>
+                <th>Скорость</th>
+                <th>Тренировки</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td><span class="level">I</span></td><td>40</td><td>60</td><td>1</td></tr>
+            <tr><td><span class="level">II</span></td><td>70</td><td>90</td><td>2</td></tr>
+            <tr><td><span class="level">III</span></td><td>100</td><td>120</td><td>3</td></tr>
+            <tr><td><span class="level">IV</span></td><td>120</td><td>150</td><td>5</td></tr>
+            <tr><td><span class="level">V</span></td><td>175</td><td>200</td><td>7</td></tr>
+        </tbody>
+    </table>
+
+    <div class="ability">
+        <h4>I уровень — предчувствие</h4>
+        Персонаж способен предугадывать атаки противника и уклоняться
+        от них. Может компенсировать разницу в скорости до 30%.
+
+        <p class="cost">Предугадывание атаки: 2 единицы выносливости.</p>
+        <p>Обнаружение людей в радиусе 5 км.</p>
+        <p class="cost">Обнаружение: 1 единица выносливости.</p>
+    </div>
+
+    <div class="ability">
+        <h4>II уровень — улучшенное предчувствие</h4>
+        Стоимость предугадывания отдельных атак снижается.
+        Радиус обнаружения увеличивается до 10 км.
+
+        <p class="cost">Предугадывание атаки: 1 единица выносливости.</p>
+    </div>
+
+    <div class="ability">
+        <h4>III уровень — развитое предчувствие</h4>
+        Персонаж может компенсировать разницу в скорости
+        против более быстрого противника в пределах 30–50%.
+
+        <p class="cost">Применение компенсации: 2 единицы выносливости.</p>
+        <p>Радиус обнаружения увеличивается до 15 км.</p>
+    </div>
+
+    <div class="ability">
+        <h4>IV уровень — продвинутое наблюдение</h4>
+        Персонаж способен предугадывать не отдельную атаку,
+        а все действия противника в рамках его поста.
+
+        <p class="cost">Затраты выносливости: 2 единицы.</p>
+        <p><b>Ограничение:</b> до 2 применений за бой.</p>
+    </div>
+
+    <div class="ability">
+        <h4>V уровень — мастерство Наблюдения</h4>
+        Доступен исключительно персонажам с основным профилем
+        Воли наблюдения.
+
+        <p>
+            Продвинутое наблюдение можно применять через каждый
+            второй пост. Радиус обнаружения охватывает весь остров.
+        </p>
+        <p class="cost">Затраты выносливости: 2 единицы.</p>
+    </div>
+</section>
+
+<!-- КОРОЛЕВСКАЯ ВОЛЯ -->
+
+<section class="section" id="royal">
+    <h2>Ⅴ. Королевская воля</h2>
+
+    <p>
+        Королевская воля позволяет подавлять волю окружающих,
+        воздействовать на противников и усиливать собственные атаки.
+        Это редкая разновидность Хаки, возможности которой
+        раскрываются постепенно.
+    </p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Уровень</th>
+                <th>Сила</th>
+                <th>Скорость</th>
+                <th>Тренировки</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td><span class="level">I</span></td><td>75</td><td>75</td><td>1</td></tr>
+            <tr><td><span class="level">II</span></td><td>100</td><td>100</td><td>2</td></tr>
+            <tr><td><span class="level">III</span></td><td>125</td><td>125</td><td>3</td></tr>
+            <tr><td><span class="level">IV</span></td><td>150</td><td>150</td><td>5</td></tr>
+            <tr><td><span class="level">V</span></td><td>225</td><td>225</td><td>7</td></tr>
+        </tbody>
+    </table>
+
+    <div class="ability">
+        <h4>I уровень — подавление</h4>
+        Персонаж может чаще применять Королевскую волю,
+        увеличивая суммарную продолжительность ослабления противников
+ на 3 поста. Также способен выводить из строя NPC.
+
+        <p>
+            Радиус воздействия: 500 метров.
+        </p>
+        <p class="cost">Затраты выносливости: 2 единицы.</p>
+    </div>
+
+    <div class="ability">
+        <h4>II уровень — воздействие на организм</h4>
+        Персонаж может использовать Королевскую волю на себе,
+        чтобы нейтрализовать вредные эффекты Дьявольских фруктов:
+        яд, споры и подобные воздействия.
+
+        <p>
+            Способность не действует, если разница в силе
+            превышает 30%. Также персонаж может подчинять животных.
+        </p>
+        <p>Радиус воздействия: 750 метров.</p>
+    </div>
+
+    <div class="ability">
+        <h4>III уровень — сокрытие присутствия</h4>
+        Персонаж способен покрывать тело Королевской волей,
+        скрывая своё присутствие и движения от Воли наблюдения.
+
+        <p class="cost">Затраты выносливости: 2 единицы.</p>
+        <p>
+            Прицельное применение позволяет выбить противника
+            из трансформированной формы, например из гибридной
+            формы Зоана.
+        </p>
+    </div>
+
+    <div class="ability">
+        <h4>IV уровень — концентрированный удар</h4>
+        Персонаж способен концентрировать Королевскую волю
+        в конечности или оружии, создавая разрушительный удар.
+
+        <p class="cost">Затраты выносливости: 2 единицы.</p>
+        <p><b>Ограничение:</b> 1 применение за бой.</p>
+        <p>Радиус воздействия: 1000 метров.</p>
+    </div>
+
+    <div class="ability">
+        <h4>V уровень — истинное мастерство</h4>
+        Доступен исключительно персонажам с основным профилем
+        Королевской воли.
+
+        <p>
+            Концентрированный удар можно применять до 3 раз за бой.
+            Радиус воздействия увеличивается до 2000 метров.
+        </p>
+        <p class="cost">Затраты выносливости: 1 единица.</p>
+    </div>
+</section>
+
+<!-- КАЛЬКУЛЯТОР -->
+
+<section class="section" id="calculator">
+    <h2>Ⅵ. Калькулятор развития</h2>
+
+    <p>
+        Укажите основной профиль и характеристики персонажа.
+        Калькулятор проверит требования для всех трёх разновидностей Воли.
+    </p>
+
+    <div class="calculator">
+        <div class="form-grid">
+            <div class="field">
+                <label for="profile">Основной профиль</label>
+                <select id="profile">
+                    <option value="armament">⚔️ Воля вооружения</option>
+                    <option value="observation">👁️ Воля наблюдения</option>
+                    <option value="royal">👑 Королевская воля</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="strength">Сила персонажа</label>
+                <input type="number" id="strength" min="0" value="0">
+            </div>
+
+            <div class="field">
+                <label for="speed">Скорость персонажа</label>
+                <input type="number" id="speed" min="0" value="0">
+            </div>
+        </div>
+
+        <div id="allResults" aria-live="polite"></div>
+    </div>
+
+    <div class="notice">
+        <strong>Принцип расчёта:</strong><br>
+        • Основной профиль получает скидку 33% на требования
+        характеристик для уровней I–IV.<br>
+        • Два остальных типа Воли рассчитываются без скидки.<br>
+        • V уровень доступен только основному профилю и без скидки.<br>
+        • Профильная способность рассчитывается отдельно от I уровня.<br>
+        • Для фактического получения уровня всё равно нужны тренировки.
+    </div>
+</section>
+
+<!-- ОБЩИЕ ПРАВИЛА -->
+
+<section class="section" id="rules">
+    <h2>Ⅶ. Общие правила и ограничения</h2>
+
+    <div class="ability">
+        <h4>1. Все три разновидности Воли</h4>
+        Основной профиль не блокирует развитие остальных типов.
+        Персонаж может прокачивать Вооружение, Наблюдение
+        и Королевскую волю одновременно.
+    </div>
+
+    <div class="ability">
+        <h4>2. Скидка основного профиля</h4>
+        Скидка 33% применяется только к требованиям характеристик
+        уровней I–IV основного профиля. Она не уменьшает число
+        необходимых тренировок и не распространяется на профильную
+        способность или V уровень.
+    </div>
+
+    <div class="ability">
+        <h4>3. Противостояние Королевской воли</h4>
+        Если два противника с равной силой одновременно применяют
+        Королевскую волю друг против друга, эффекты взаимно
+        нейтрализуются.
+    </div>
+
+    <div class="ability">
+        <h4>4. Приоритет уровня Воли</h4>
+        В сложных ситуациях преимущество получает персонаж
+        с более высоким уровнем соответствующей Воли,
+        даже если разница в силе превышает 50%.
+    </div>
+
+    <div class="ability">
+        <h4>5. Воля вооружения и кайросеки</h4>
+        Воля вооружения позволяет пользователю Дьявольского фрукта
+        нейтрализовать воздействие морского камня.
+    </div>
+
+    <div class="ability">
+        <h4>6. Профильная способность</h4>
+        Профильная способность — отдельная возможность,
+        предоставляемая выбранным профилем. Она не считается
+        первым уровнем Воли и не получает скидку 33%.
+    </div>
+
+    <div class="ability">
+        <h4>7. Тренировки и подтверждение</h4>
+        Выполнение требований по характеристикам само по себе
+        не означает автоматическое получение уровня.
+        Необходимо пройти требуемое количество тренировок
+        и получить подтверждение администрации.
+    </div>
+</section>
+
+</main>
+
+<footer>
+    ☀️ Система развития Воли · One Piece RP 🌊
+</footer>
+
+<script>
+const willData = {
+    armament: {
+        name: "Воля вооружения",
+        icon: "⚔️",
+        profile: { strength:25, speed:20 },
+        levels: [
+            { strength:60, speed:40, trainings:1 },
+            { strength:90, speed:70, trainings:2 },
+            { strength:120, speed:100, trainings:3 },
+            { strength:150, speed:120, trainings:5 },
+            { strength:200, speed:175, trainings:7 }
+        ]
+    },
+
+    observation: {
+        name: "Воля наблюдения",
+        icon: "👁️",
+        profile: { strength:20, speed:25 },
+        levels: [
+            { strength:40, speed:60, trainings:1 },
+            { strength:70, speed:90, trainings:2 },
+            { strength:100, speed:120, trainings:3 },
+            { strength:120, speed:150, trainings:5 },
+            { strength:175, speed:200, trainings:7 }
+        ]
+    },
+
+    royal: {
+        name: "Королевская воля",
+        icon: "👑",
+        profile: { strength:25, speed:25 },
+        levels: [
+            { strength:75, speed:75, trainings:1 },
+            { strength:100, speed:100, trainings:2 },
+            { strength:125, speed:125, trainings:3 },
+            { strength:150, speed:150, trainings:5 },
+            { strength:225, speed:225, trainings:7 }
+        ]
+    }
+};
+
+// Скидка 33%: остаётся 67% от исходных требований.
+const DISCOUNT_MULTIPLIER = 0.67;
+
+const profileInput = document.getElementById("profile");
+const strengthInput = document.getElementById("strength");
+const speedInput = document.getElementById("speed");
+const results = document.getElementById("allResults");
+
+function getRequirements(level, isPrimary, index) {
+    // Скидка действует только на I–IV уровни основного профиля.
+    if (isPrimary && index < 4) {
+        return {
+            strength: Math.ceil(level.strength * DISCOUNT_MULTIPLIER),
+            speed: Math.ceil(level.speed * DISCOUNT_MULTIPLIER),
+            trainings: level.trainings
+        };
+    }
+
+    return {
+        strength: level.strength,
+        speed: level.speed,
+        trainings: level.trainings
+    };
+}
+
+function calculateAll() {
+    const mainProfile = profileInput.value;
+    const strength = Math.max(0, Number(strengthInput.value) || 0);
+    const speed = Math.max(0, Number(speedInput.value) || 0);
+
+    let html = `
+        <h3 class="result-heading">🌊 Результаты персонажа</h3>
+        <div class="status-box">
+            <b>Сила:</b> ${strength}<br>
+            <b>Скорость:</b> ${speed}<br>
+            <b>Основной профиль:</b> ${willData[mainProfile].name}
+        </div>
+    `;
+
+    for (const key of Object.keys(willData)) {
+        const data = willData[key];
+        const isPrimary = key === mainProfile;
+
+        const profileUnlocked =
+            strength >= data.profile.strength &&
+            speed >= data.profile.speed;
+
+        let highest = 0;
+        let next = null;
+        let cards = "";
+
+        data.levels.forEach((level, index) => {
+            const req = getRequirements(level, isPrimary, index);
+
+            const profileAllowed = index !== 4 || isPrimary;
+
+            const unlocked =
+                profileAllowed &&
+                strength >= req.strength &&
+                speed >= req.speed;
+
+            if (unlocked) highest = index + 1;
+
+            if (!unlocked && next === null && profileAllowed) {
+                next = {
+                    level: index + 1,
+                    strength: req.strength,
+                    speed: req.speed,
+                    trainings: req.trainings
+                };
+            }
+
+            const lockedBecauseProfile = index === 4 && !isPrimary;
+
+            cards += `
+                <div class="level-card ${unlocked ? "unlocked" : "locked"}">
+                    <strong>${unlocked ? "✓" : lockedBecauseProfile ? "🔒" : "○"} ${index + 1}</strong>
+                    <small>Сила: ${req.strength}</small>
+                    <small>Скорость: ${req.speed}</small>
+                    <small>${unlocked ? "По статам открыт" : lockedBecauseProfile ? "Только профиль" : "Не открыт"}</small>
+                </div>
+            `;
+        });
+
+        const profileLabel = isPrimary
+            ? `<div class="profile-label">★ ОСНОВНОЙ ПРОФИЛЬ</div>`
+            : `<div class="profile-label normal-label">ОБЫЧНАЯ ПРОКАЧКА</div>`;
+
+        html += `
+            <div class="will-result ${isPrimary ? "primary" : ""}">
+                ${profileLabel}
+
+                <h3>${data.icon} ${data.name}</h3>
+
+                <div class="status-box">
+                    <b>Профильная способность</b><br>
+                    Требования: сила ${data.profile.strength},
+                    скорость ${data.profile.speed}<br>
+                    ${
+                        isPrimary
+                            ? profileUnlocked
+                                ? `<span class="success">✓ Профильная способность доступна</span>`
+                                : `<span class="locked-text">Пока не открыта</span>`
+                            : `<span class="small">Не основной профиль — профильная способность недоступна</span>`
+                    }
+                </div>
+
+                <p><b>Уровни по характеристикам:</b></p>
+
+                <div class="level-grid">
+                    ${cards}
+                </div>
+
+                <div class="status-box">
+                    <b>Максимальный уровень по характеристикам:</b>
+                    ${highest > 0 ? highest + " уровень" : "Пока нет"}
+                    <br>
+                    <span class="small">
+                        ${
+                            isPrimary
+                                ? "К уровням I–IV применена скидка 33%. V уровень без скидки."
+                                : "Требования рассчитаны без скидки."
+                        }
+                    </span>
+                </div>
+
+                ${
+                    next
+                        ? `
+                            <div class="next-info">
+                                <b>Следующая цель: ${next.level} уровень</b><br>
+                                Нужно силы: ${next.strength}<br>
+                                Нужно скорости: ${next.speed}<br>
+                                Не хватает силы: ${Math.max(0, next.strength - strength)}<br>
+                                Не хватает скорости: ${Math.max(0, next.speed - speed)}<br>
+                                Необходимые тренировки: ${next.trainings}
+                            </div>
+                        `
+                        : `
+                            <div class="next-info">
+                                <span class="success">
+                                    Все уровни, доступные этому профилю, открыты по характеристикам.
+                                </span>
+                            </div>
+                        `
+                }
+            </div>
+        `;
+    }
+
+    html += `
+        <div class="notice">
+            <strong>Не забывай:</strong> калькулятор проверяет
+            только характеристики. Для получения уровня необходимо
+            пройти указанное число тренировок и получить подтверждение
+            администрации. Профильная способность не является первым
+            уровнем Воли.
+        </div>
+    `;
+
+    results.innerHTML = html;
+}
+
+profileInput.addEventListener("change", calculateAll);
+strengthInput.addEventListener("input", calculateAll);
+speedInput.addEventListener("input", calculateAll);
+
+calculateAll();
+</script>
+
+</body>
+</html>
