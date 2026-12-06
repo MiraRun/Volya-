@@ -1,0 +1,860 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Хаки — система развития</title>
+
+<style>
+:root {
+    --blue:#54b9df;
+    --deep:#278bb5;
+    --light:#e9f8ff;
+    --pale:#f5fcff;
+    --gold:#e9bd69;
+    --text:#36566b;
+    --border:#c5e9f5;
+}
+* {box-sizing:border-box}
+body {
+    margin:0;
+    padding:25px 12px;
+    background:linear-gradient(140deg,#dff7ff,#bceafa,#effbff);
+    font-family:"Trebuchet MS",Arial,sans-serif;
+    color:var(--text);
+}
+.container {max-width:1100px;margin:auto}
+.header {
+    text-align:center;
+    padding:35px 20px;
+    border:3px solid white;
+    border-radius:25px;
+    color:white;
+    background:linear-gradient(130deg,#8bdef3,#42acd5);
+    box-shadow:0 7px 20px #419fc333;
+    margin-bottom:22px;
+}
+.header h1 {margin:0;font-size:32px;text-shadow:1px 2px 3px #348bad}
+.header p {margin:12px 0 0}
+.section {
+    background:#ffffffed;
+    border:2px solid white;
+    border-radius:21px;
+    padding:24px;
+    margin-bottom:22px;
+    box-shadow:0 5px 16px #529fc522;
+}
+h2 {
+    color:var(--deep);
+    font-size:23px;
+    padding-bottom:12px;
+    border-bottom:2px dashed var(--border);
+}
+h3 {color:var(--deep)}
+p {line-height:1.7}
+.intro {line-height:1.8}
+.tabs {
+    display:flex;
+    flex-wrap:wrap;
+    gap:9px;
+    margin-bottom:20px;
+}
+.tab {
+    border:1px solid #a9dcec;
+    background:#e9f8ff;
+    color:#3489ac;
+    border-radius:12px;
+    padding:12px 17px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.2s;
+}
+.tab.active,.tab:hover {
+    color:white;
+    background:var(--blue);
+    border-color:var(--blue);
+}
+.calculator {
+    background:linear-gradient(145deg,#f3fcff,#e1f6ff);
+    border:2px solid #b9e6f4;
+    border-radius:19px;
+    padding:22px;
+}
+.form-grid {
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
+}
+.field label {
+    display:block;
+    font-weight:bold;
+    color:#438eac;
+    margin-bottom:8px;
+}
+input,select {
+    width:100%;
+    padding:13px;
+    border:2px solid #c3e6f1;
+    border-radius:11px;
+    background:white;
+    color:#36566b;
+    font-size:16px;
+    outline:none;
+}
+input:focus,select:focus {border-color:var(--blue)}
+.result {
+    margin-top:22px;
+    padding:20px;
+    background:white;
+    border:2px solid #b9e6f4;
+    border-radius:16px;
+}
+.result-title {
+    font-size:21px;
+    font-weight:bold;
+    color:var(--deep);
+    margin-bottom:12px;
+}
+.level-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(115px,1fr));
+    gap:10px;
+    margin:15px 0;
+}
+.level-card {
+    padding:13px 8px;
+    text-align:center;
+    border-radius:12px;
+    background:#f0f8fc;
+    border:1px solid #d5eaf2;
+}
+.level-card.unlocked {
+    background:#ddf7ed;
+    border:2px solid #79d4ae;
+}
+.level-card.locked {opacity:.55}
+.level-card strong {display:block;font-size:20px;color:#278bb5}
+.level-card.unlocked strong {color:#25976c}
+.level-card small {display:block;margin-top:5px}
+.status {
+    padding:14px;
+    border-radius:12px;
+    background:#e9f8ff;
+    line-height:1.7;
+    margin-top:12px;
+}
+.warning {
+    background:#fff5e3;
+    border-left:5px solid var(--gold);
+    padding:15px;
+    border-radius:10px;
+    margin-top:15px;
+    line-height:1.7;
+}
+.success {
+    background:#e2f8ed;
+    border-left:5px solid #64c99b;
+    padding:15px;
+    border-radius:10px;
+    margin-top:15px;
+    line-height:1.7;
+}
+.table-wrap {overflow-x:auto;border-radius:12px}
+table {
+    width:100%;
+    border-collapse:collapse;
+    min-width:630px;
+}
+th {
+    background:linear-gradient(130deg,#5fc2e4,#319bc6);
+    color:white;
+    text-align:left;
+    padding:14px;
+}
+td {
+    padding:13px;
+    border-bottom:1px solid #d9edf5;
+    vertical-align:top;
+    line-height:1.6;
+}
+tr:nth-child(even) {background:#f0faff}
+.badge {
+    display:inline-block;
+    background:#d9f3ff;
+    border:1px solid #a8dfee;
+    border-radius:8px;
+    padding:5px 9px;
+    font-weight:bold;
+    color:#287fa4;
+}
+.will-card {
+    border:1px solid #c5eaf5;
+    border-radius:15px;
+    margin:13px 0;
+    overflow:hidden;
+}
+.will-heading {
+    background:linear-gradient(120deg,#dff6ff,#b9e9f7);
+    padding:16px;
+    font-size:18px;
+    font-weight:bold;
+    color:#287fa4;
+}
+.will-content {padding:17px}
+.level-detail {
+    border:1px solid #d6edf5;
+    border-radius:11px;
+    margin:10px 0;
+    overflow:hidden;
+}
+.level-detail summary {
+    cursor:pointer;
+    background:#f0faff;
+    padding:13px;
+    font-weight:bold;
+    color:#3288ad;
+}
+.level-detail .detail-body {
+    padding:14px;
+    line-height:1.7;
+}
+.footer {
+    text-align:center;
+    padding:18px;
+    color:#478ba9;
+    font-size:13px;
+}
+@media(max-width:600px) {
+    body {padding:12px 8px}
+    .section {padding:16px 12px}
+    .header h1 {font-size:25px}
+    h2 {font-size:20px}
+    .form-grid {grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header class="header">
+    <h1>☀ ВОЛЯ — HAKI ☀</h1>
+    <p>Система развития • Три пути силы • Путь к мастерству</p>
+</header>
+
+<section class="section">
+    <h2>Ⅰ. Что такое воля?</h2>
+    <p class="intro">
+        Воля — таинственная сила, присутствующая в каждом живом
+        существе мира One Piece. Она позволяет пользователям
+        использовать собственный дух для достижения различных целей.
+        <br><br>
+        С самого начала вы можете выбрать свой профиль воли.
+        Это позволит вам получать соответствующий тип на 33% раньше,
+        облегчит его прокачку и откроет дополнительный пятый уровень.
+        Кроме того, вы получите возможность ощущать силу выбранного
+        типа ещё до полноценного освоения.
+    </p>
+
+    <div class="will-card">
+        <div class="will-heading">👁 Воля наблюдения</div>
+        <div class="will-content">
+            Позволяет чувствовать присутствие, силу и эмоции других
+            существ, а также предвидеть недалёкое будущее.
+        </div>
+    </div>
+
+    <div class="will-card">
+        <div class="will-heading">⚔ Воля вооружения</div>
+        <div class="will-content">
+            Позволяет покрывать собственное тело и предметы невидимой
+            бронёй, усиливая защиту и повышая атакующий потенциал.
+        </div>
+    </div>
+
+    <div class="will-card">
+        <div class="will-heading">👑 Королевская воля</div>
+        <div class="will-content">
+            Позволяет проявлять собственную волю и доминировать
+            над окружающими, подавляя волю других существ.
+        </div>
+    </div>
+
+    <div class="warning">
+        <b>Важно!</b> Каждый тип воли самостоятелен и имеет
+        собственные преимущества и недостатки. Например, слабый
+        атакующий потенциал воли наблюдения не означает, что её
+        пользователь обязательно проиграет обладателю вооружения.
+        Это лишь означает, что его стиль боя будет отличаться.
+    </div>
+</section>
+
+<!-- КАЛЬКУЛЯТОР -->
+
+<section class="section" id="calculator">
+    <h2>Ⅱ. Калькулятор воли</h2>
+    <p>
+        Выберите свой профиль, укажите текущие характеристики
+        и калькулятор автоматически определит, какие уровни
+        владения волей вам доступны.
+    </p>
+
+    <div class="calculator">
+        <div class="form-grid">
+
+            <div class="field">
+                <label for="profile">Ваш профиль воли</label>
+                <select id="profile">
+                    <option value="armament">Воля вооружения</option>
+                    <option value="observation">Воля наблюдения</option>
+                    <option value="royal">Королевская воля</option>
+                    <option value="none">Без профиля</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="strength">Сила</label>
+                <input type="number" id="strength" min="0"
+                       max="9999" value="0">
+            </div>
+
+            <div class="field">
+                <label for="speed">Скорость</label>
+                <input type="number" id="speed" min="0"
+                       max="9999" value="0">
+            </div>
+
+        </div>
+
+        <div class="result" id="result">
+            <div class="result-title">Результаты расчёта</div>
+            Введите свои характеристики.
+        </div>
+    </div>
+
+    <div class="warning">
+        <b>Как работает калькулятор?</b><br>
+        Для получения уровня необходимо одновременно выполнить
+        требования по силе и скорости. При наличии выбранного
+        профиля уровни 1–4 требуют на 33% меньше характеристик.
+        Пятый уровень не получает скидку.
+        <br><br>
+        Калькулятор проверяет характеристики, но не учитывает
+        фактически проведённые тренировки. Они проверяются отдельно.
+    </div>
+</section>
+
+<!-- ОБУЧЕНИЕ -->
+
+<section class="section">
+    <h2>Ⅲ. Уровни развития и способности</h2>
+    <p>
+        Каждый тип воли имеет собственную систему развития.
+        Ниже представлены требования к характеристикам,
+        количество необходимых тренировок и открываемые способности.
+    </p>
+
+    <div class="tabs">
+        <button class="tab active" data-tab="armament">Вооружение</button>
+        <button class="tab" data-tab="observation">Наблюдение</button>
+        <button class="tab" data-tab="royal">Королевская</button>
+    </div>
+
+    <div id="willTable"></div>
+</section>
+
+<section class="section">
+    <h2>Ⅳ. Важные правила и логика воли</h2>
+
+    <div class="will-card">
+        <div class="will-heading">⚔ Одновременное применение королевской воли</div>
+        <div class="will-content">
+            Одновременное использование королевской воли двумя
+            противниками, равными друг другу по силе, взаимно
+            уничтожает её. В результате никто не получает
+            эффекта от воздействия.
+        </div>
+    </div>
+
+    <div class="will-card">
+        <div class="will-heading">👑 Приоритет уровня воли</div>
+        <div class="will-content">
+            В случае сложной ситуации приоритет в силе воли
+            отдаётся тому, у кого выше её уровень, даже если
+            разница в характеристиках превышает 50%.
+        </div>
+    </div>
+
+    <div class="will-card">
+        <div class="will-heading">🛡 Воля вооружения и кайросеки</div>
+        <div class="will-content">
+            При использовании воли вооружения пользователи
+            дьявольских фруктов могут нивелировать эффект кайросеки.
+        </div>
+    </div>
+
+    <div class="warning">
+        <b>Особое исключение:</b> скидка в 30% не распространяется
+        на получение профильного уровня воли (пятого уровня).
+    </div>
+</section>
+
+<footer class="footer">
+    ✦ GRAND LINE • HAKI SYSTEM • VIVI STYLE ✦
+</footer>
+
+</div>
+
+<script>
+
+// ===================================
+// ДАННЫЕ ВОЛИ
+// ===================================
+
+const wills = {
+
+armament: {
+    name:"Воля вооружения",
+    profile:[25,20],
+    levels:[
+        {
+            name:"1 уровень",
+            stats:[60,40],
+            training:1,
+            description:`Полноценное использование воли вооружения.
+            Вы можете покрывать одну конечность или оружие.
+            Каждое применение тратит 2 единицы выносливости.`,
+            profileDescription:`Один раз за бой вы можете покрыть одну
+            конечность или оружие для нанесения атаки.
+            Применение тратит 2 единицы выносливости.`
+        },
+        {
+            name:"2 уровень",
+            stats:[90,70],
+            training:2,
+            description:`Сила покрытия усиливается. Теперь вы можете
+            покрывать до двух конечностей или трёх единиц оружия.
+            Применение тратит 2 единицы выносливости.`,
+        },
+        {
+            name:"3 уровень",
+            stats:[120,100],
+            training:3,
+            description:`Обычное применение воли теперь тратит
+            1 единицу выносливости за пост. Вы можете покрывать
+            всё тело, значительно повышая его прочность.
+            Полное покрытие тратит 3 единицы выносливости за пост.
+            Также открывается возможность покрывать предметы
+            на расстоянии: например, пули и атаки фруктов.`,
+        },
+        {
+            name:"4 уровень",
+            stats:[150,120],
+            training:5,
+            description:`Вы достигаете максимума для обычного
+            пользователя. Открывается Рю — продвинутая форма
+            вооружения, позволяющая направлять волю внутрь цели
+            и разрушать её изнутри. Стоимость — 2 единицы
+            выносливости. Можно применить 2 раза за бой.
+            Также открывается создание специальных техник
+            на основе воли вооружения.`,
+        },
+        {
+            name:"5 уровень",
+            stats:[200,175],
+            training:7,
+            description:`Мастерское владение волей вооружения.
+            Рю теперь можно использовать до 4 раз за бой,
+            затрачивая 1 единицу выносливости.
+            Полное покрытие тела требует 2 единицы выносливости.`,
+            profileOnly:true
+        }
+    ]
+},
+
+observation: {
+    name:"Воля наблюдения",
+    profile:[20,25],
+    levels:[
+        {
+            name:"1 уровень",
+            stats:[40,60],
+            training:1,
+            description:`Полноценное применение воли наблюдения.
+            Вы можете предвидеть атаки противника и уходить
+            от них, нивелируя разницу в скорости до 30%.
+            Каждое применение предвидения тратит 2 единицы
+            выносливости. Также вы можете обнаруживать людей
+            на расстоянии до 5 км за 1 единицу выносливости.`,
+            profileDescription:`Один раз за бой можно предугадать
+            атаку противника, равного вам по силе, либо обнаружить
+            его в радиусе 2 км. Применение тратит 2 единицы
+            выносливости.`
+        },
+        {
+            name:"2 уровень",
+            stats:[70,90],
+            training:2,
+            description:`Расход выносливости на предвидение
+            уменьшается до 1 единицы. Радиус обнаружения
+            увеличивается до 10 км.`,
+        },
+        {
+            name:"3 уровень",
+            stats:[100,120],
+            training:3,
+            description:`Вы можете нивелировать разницу в скорости
+            с противником, который быстрее вас на 30–50%.
+            Это требует 2 единицы выносливости.
+            Радиус обнаружения увеличивается до 15 км.`,
+        },
+        {
+            name:"4 уровень",
+            stats:[120,150],
+            training:5,
+            description:`Вы получаете продвинутую волю наблюдения.
+            Теперь можете предугадывать все действия противника
+            в посте, а не только отдельные атаки.
+            Стоимость — 2 единицы выносливости.
+            Использование ограничено двумя разами за бой.`,
+        },
+        {
+            name:"5 уровень",
+            stats:[175,200],
+            training:7,
+            description:`Мастерское владение волей наблюдения.
+            Продвинутую волю можно использовать каждый второй пост.
+            Цена остаётся прежней — 2 единицы выносливости.
+            Радиус обнаружения увеличивается до размеров
+            целого острова.`,
+            profileOnly:true
+        }
+    ]
+},
+
+royal: {
+    name:"Королевская воля",
+    profile:[25,25],
+    levels:[
+        {
+            name:"1 уровень",
+            stats:[75,75],
+            training:1,
+            description:`Полноценное применение королевской воли.
+            Теперь её можно использовать несколько раз за бой.
+            Общая продолжительность ослабления увеличивается
+            на 3 поста. Также появляется возможность вырубать
+            статистов. Расход — 2 единицы выносливости.
+            Радиус увеличивается до 500 метров.`,
+            profileDescription:`Один раз за бой вы можете ослабить
+            противника на 30% сроком на 2 поста.
+            Радиус действия — 200 метров.
+            Стоимость — 2 единицы выносливости.`
+        },
+        {
+            name:"2 уровень",
+            stats:[100,100],
+            training:2,
+            description:`Открывается возможность использовать
+            королевскую волю на себе. Вы можете нивелировать
+            губительное воздействие некоторых способностей
+            фруктов, например яда, отравления и спор.
+            При разнице в силе более 30% способность не работает.
+            Также появляется возможность подчинять животных.
+            Радиус воздействия — 750 метров.`,
+        },
+        {
+            name:"3 уровень",
+            stats:[125,125],
+            training:3,
+            description:`Вы можете покрывать тело королевской
+            волей, скрывая своё присутствие и делая собственные
+            движения невидимыми для воли наблюдения.
+            Применение тратит 2 единицы выносливости.
+            Также появляется возможность выбивать противника
+            из обращённой формы, например промежуточной
+            формы зоана.`,
+        },
+        {
+            name:"4 уровень",
+            stats:[150,150],
+            training:5,
+            description:`Радиус воздействия увеличивается
+            до 1000 метров. Вы можете концентрировать
+            королевскую волю в конечности или оружии,
+            нанося сокрушительный удар.
+            Стоимость — 2 единицы выносливости.
+            Можно использовать 1 раз за бой.`,
+        },
+        {
+            name:"5 уровень",
+            stats:[225,225],
+            training:7,
+            description:`Вы достигаете пика возможностей.
+            Концентрированный удар королевской волей
+            теперь можно применять 3 раза за бой.
+            Радиус воздействия увеличивается до 2000 метров,
+            а стоимость применения составляет 1 единицу
+            выносливости.`,
+            profileOnly:true
+        }
+    ]
+}
+
+};
+
+// ===================================
+// КАЛЬКУЛЯТОР
+// ===================================
+
+const profileInput = document.getElementById("profile");
+const strengthInput = document.getElementById("strength");
+const speedInput = document.getElementById("speed");
+const result = document.getElementById("result");
+
+// Коэффициент скидки.
+// 0.67 означает уменьшение требований примерно на 33%.
+const DISCOUNT = 0.67;
+
+function getRequirements(will,index,hasProfile) {
+    const stats = will.levels[index].stats;
+
+    if(hasProfile && index < 4) {
+        return [
+            Math.ceil(stats[0] * DISCOUNT),
+            Math.ceil(stats[1] * DISCOUNT)
+        ];
+    }
+
+    return stats;
+}
+
+function calculate() {
+    const profile = profileInput.value;
+    const strength = Math.max(0,Number(strengthInput.value)||0);
+    const speed = Math.max(0,Number(speedInput.value)||0);
+
+    const will = profile === "none" ? null : wills[profile];
+
+    if(!will) {
+        result.innerHTML = `
+            <div class="result-title">Выберите профиль воли</div>
+            Без профиля вы можете сравнить свои характеристики
+            с обычными требованиями, но пятый уровень
+            будет недоступен.
+            <br><br>
+            Выберите один из трёх типов воли, чтобы получить
+            полноценный расчёт.
+        `;
+        return;
+    }
+
+    const profileUnlocked =
+        strength >= will.profile[0] &&
+        speed >= will.profile[1];
+
+    let highest = 0;
+    let available = [];
+
+    for(let i=0;i<5;i++) {
+        const req = getRequirements(will,i,true);
+        const unlocked = strength >= req[0] && speed >= req[1];
+
+        if(i===4 && !profileUnlocked) {
+            available.push(false);
+            continue;
+        }
+
+        available.push(unlocked);
+        if(unlocked) highest=i+1;
+    }
+
+    let nextLevel = null;
+    let nextReq = null;
+
+    for(let i=0;i<5;i++) {
+        if(i===4 && !profileUnlocked) continue;
+
+        if(!available[i]) {
+            nextLevel=i+1;
+            nextReq=getRequirements(will,i,true);
+            break;
+        }
+    }
+
+    let html = `
+        <div class="result-title">${will.name}</div>
+        <div class="${profileUnlocked?'success':'status'}">
+            <b>Профиль:</b>
+            ${profileUnlocked
+                ? "Получен! Вы можете пользоваться профильной способностью."
+                : `Пока не получен. Необходимо ${will.profile[0]} силы
+                   и ${will.profile[1]} скорости.`}
+        </div>
+
+        <p><b>Ваши характеристики:</b><br>
+        Сила: ${strength} | Скорость: ${speed}</p>
+
+        <p><b>Доступные уровни:</b></p>
+        <div class="level-grid">
+    `;
+
+    for(let i=0;i<5;i++) {
+        const req=getRequirements(will,i,true);
+        const unlocked=available[i];
+
+        html+=`
+            <div class="level-card ${unlocked?'unlocked':'locked'}">
+                <strong>${unlocked?'✓':'🔒'} ${i+1}</strong>
+                <small>Сила: ${req[0]}</small>
+                <small>Скорость: ${req[1]}</small>
+                <small>${unlocked?'Доступен':'Недоступен'}</small>
+            </div>
+        `;
+    }
+
+    html+=`</div>`;
+
+    if(highest>0) {
+        html+=`
+            <div class="success">
+                <b>Ваш максимальный уровень по характеристикам:
+                ${highest} уровень.</b><br>
+                ${will.levels[highest-1].name}
+                <br><br>
+                Не забудьте выполнить требуемое количество
+                тренировок для его получения.
+            </div>
+        `;
+    } else {
+        html+=`
+            <div class="warning">
+                Пока у вас нет полноценного первого уровня.
+                Однако вы можете получить профильную способность,
+                если выполните требования к профилю.
+            </div>
+        `;
+    }
+
+    if(nextLevel!==null) {
+        const needS=Math.max(0,nextReq[0]-strength);
+        const needV=Math.max(0,nextReq[1]-speed);
+
+        html+=`
+            <div class="status">
+                <b>Следующая цель: ${nextLevel} уровень</b><br>
+                Необходимо: ${nextReq[0]} силы и
+                ${nextReq[1]} скорости.<br>
+                Осталось набрать:
+                ${needS} силы и ${needV} скорости.<br>
+                Тренировки: ${will.levels[nextLevel-1].training}.
+            </div>
+        `;
+    } else {
+        html+=`
+            <div class="success">
+                <b>Поздравляем!</b><br>
+                Вы достигли максимального доступного уровня
+                выбранного профиля по характеристикам.
+            </div>
+        `;
+    }
+
+    html+=`
+        <div class="warning">
+            <b>Напоминание:</b> расчёт показывает доступность
+            уровней по характеристикам. Для фактического
+            повышения необходимо провести соответствующие
+            тренировки и получить подтверждение администрации.
+        </div>
+    `;
+
+    result.innerHTML=html;
+}
+
+profileInput.addEventListener("change",calculate);
+strengthInput.addEventListener("input",calculate);
+speedInput.addEventListener("input",calculate);
+
+// ===================================
+// ТАБЛИЦЫ СПОСОБНОСТЕЙ
+// ===================================
+
+function renderWill(key) {
+    const will=wills[key];
+    const container=document.getElementById("willTable");
+
+    let html=`
+        <h3>${will.name}</h3>
+        <div class="info-card">
+            <b>Профиль:</b><br>
+            Сила: ${will.profile[0]}<br>
+            Скорость: ${will.profile[1]}<br><br>
+            Получив профиль, вы открываете доступ к пятому уровню
+            и профильной способности.
+        </div>
+
+        <div class="table-wrap">
+        <table>
+        <thead>
+            <tr>
+                <th>Уровень</th>
+                <th>Сила</th>
+                <th>Скорость</th>
+                <th>Тренировки</th>
+            </tr>
+        </thead>
+        <tbody>
+    `;
+
+    will.levels.forEach((level,i)=>{
+        html+=`
+            <tr>
+                <td><span class="badge">${level.name}</span></td>
+                <td>${level.stats[0]}</td>
+                <td>${level.stats[1]}</td>
+                <td>${level.training}</td>
+            </tr>
+        `;
+    });
+
+    html+=`</tbody></table></div>`;
+
+    will.levels.forEach((level,i)=>{
+        html+=`
+            <details class="level-detail">
+                <summary>${level.name} — способности</summary>
+                <div class="detail-body">
+                    ${level.profileDescription
+                        ? `<b>Профильная способность:</b><br>
+                           ${level.profileDescription}<br><br>`
+                        : ""}
+                    ${level.description}
+                    <br><br>
+                    <b>Необходимые тренировки:</b>
+                    ${level.training}.
+                </div>
+            </details>
+        `;
+    });
+
+    container.innerHTML=html;
+}
+
+document.querySelectorAll(".tab").forEach(button=>{
+    button.addEventListener("click",()=>{
+        document.querySelectorAll(".tab").forEach(b=>
+            b.classList.remove("active")
+        );
+        button.classList.add("active");
+        renderWill(button.dataset.tab);
+    });
+});
+
+renderWill("armament");
+calculate();
+
+</script>
+</body>
+</html>
